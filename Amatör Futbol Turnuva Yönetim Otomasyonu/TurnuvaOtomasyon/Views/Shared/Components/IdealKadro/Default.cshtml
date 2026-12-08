@@ -1,0 +1,88 @@
+@model TurnuvaOtomasyon.Services.IdealKadroSonuc
+
+<div class="portal-card mb-4">
+    <div class="portal-card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-cpu" style="color:#0284c7;"></i>
+            <span>Turnuvanın AI İdeal Kadrosu</span>
+            <span class="text-secondary fw-normal small">(@Model.TurnuvaAdi)</span>
+        </div>
+        <div class="small fw-semibold text-dark">
+            Kadro Ort. Reyting: <span class="leader-stat-pill ms-1">@Model.KadroOrtalamaReyting.ToString("0.00")</span>
+        </div>
+    </div>
+    <div class="p-4">
+        @if (!Model.Oyuncular.Any())
+        {
+            <div class="text-center text-secondary py-5">İdeal kadro oluşturulabilmesi için yeterli oyuncu verisi bulunmuyor.</div>
+        }
+        else
+        {
+            <div class="tactical-pitch">
+                <div class="pitch-penalty-top"></div>
+                <div class="pitch-half-line"></div>
+                <div class="pitch-center-circle"></div>
+                <div class="pitch-center-dot"></div>
+                <div class="pitch-penalty-bottom"></div>
+
+                @foreach (var o in Model.Oyuncular)
+                {
+                    var pitchTop = o.Mevki == "Stoper (STP)" ? 72.0 : o.PitchTop;
+                    <a asp-controller="Oyuncu" asp-action="Details" asp-route-id="@o.OyuncuId"
+                       class="pitch-player-node"
+                       style="left:@o.PitchLeft.ToString(System.Globalization.CultureInfo.InvariantCulture)%; top:@pitchTop.ToString(System.Globalization.CultureInfo.InvariantCulture)%;"
+                       title="@o.AdSoyad - @o.TakimAdi (@o.Mevki)">
+                        <div class="pitch-jersey">
+                            @o.FormaNo
+                            <span class="pitch-rating-badge">@o.OrtalamaReyting.ToString("0.0")</span>
+                        </div>
+                        <span class="pitch-player-label">@o.Soyad</span>
+                        <span class="pitch-team-sub">@o.TakimAdi</span>
+                    </a>
+                }
+            </div>
+        }
+    </div>
+</div>
+
+@if (Model.Oyuncular.Any())
+{
+    <div class="portal-card">
+        <div class="portal-card-header portal-card-header-blue">
+            AI İdeal Kadro İstatistik Özeti
+        </div>
+        <div class="table-responsive">
+            <table class="table table-portal align-middle">
+                <thead>
+                    <tr>
+                        <th>Mevki</th>
+                        <th>Oyuncu</th>
+                        <th>Takım</th>
+                        <th class="text-center">Gol</th>
+                        <th class="text-center">Asist</th>
+                        <th class="text-center">Ort. Reyting</th>
+                        <th class="text-end">Profil</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var o in Model.Oyuncular)
+                    {
+                        <tr>
+                            <td class="text-secondary small fw-semibold">@o.Mevki</td>
+                            <td class="fw-semibold text-dark">#@o.FormaNo @o.AdSoyad</td>
+                            <td class="text-secondary">@o.TakimAdi</td>
+                            <td class="text-center fw-semibold">@o.Gol</td>
+                            <td class="text-center fw-semibold">@o.Asist</td>
+                            <td class="text-center fw-bold text-success">@o.OrtalamaReyting.ToString("0.00")</td>
+                            <td class="text-end">
+                                <a asp-controller="Oyuncu" asp-action="Details" asp-route-id="@o.OyuncuId" class="btn btn-portal-outline btn-sm py-0 px-2">
+                                    Detay
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

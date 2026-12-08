@@ -1,0 +1,21 @@
+@{
+    ViewData["Title"] = "Erişim Engellendi";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6 text-center">
+        <div class="portal-card p-5">
+            <div class="display-4 text-danger mb-3">
+                <i class="bi bi-shield-lock"></i>
+            </div>
+            <h4 class="fw-bold text-dark mb-2">Yetkisiz Erişim (403)</h4>
+            <p class="text-secondary mb-4 small">
+                Bu işlemi gerçekleştirmek için <strong>Admin</strong> yetkisine sahip olmanız gerekmektedir.
+            </p>
+            <div class="d-flex justify-content-center gap-2">
+                <a asp-controller="Home" asp-action="Index" class="btn btn-portal btn-sm">Ana Sayfaya Dön</a>
+                <a asp-controller="Account" asp-action="Login" class="btn btn-portal-outline btn-sm">Farklı Hesapla Giriş Yap</a>
+            </div>
+        </div>
+    </div>
+</div>

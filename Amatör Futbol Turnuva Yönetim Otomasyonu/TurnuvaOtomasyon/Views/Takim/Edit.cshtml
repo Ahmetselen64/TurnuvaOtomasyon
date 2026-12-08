@@ -1,0 +1,58 @@
+@model TurnuvaOtomasyon.Models.Takim
+@{
+    ViewData["Title"] = "Takım Düzenle";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="portal-card">
+            <div class="portal-card-header">Takım Düzenle</div>
+            <div class="p-4">
+                <form asp-action="Edit" method="post" enctype="multipart/form-data">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="TakimId" />
+                    <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="TakimAdi" class="form-label"></label>
+                        <input asp-for="TakimAdi" class="form-control" />
+                        <span asp-validation-for="TakimAdi" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="FormaRengi" class="form-label"></label>
+                        <input asp-for="FormaRengi" class="form-control" />
+                        <span asp-validation-for="FormaRengi" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="TurnuvaId" class="form-label"></label>
+                        <select asp-for="TurnuvaId" asp-items="ViewBag.Turnuvalar" class="form-select"></select>
+                        <span asp-validation-for="TurnuvaId" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="logoFile" class="form-label">Yeni Logo Yükle (İsteğe Bağlı)</label>
+                        @if (!string.IsNullOrEmpty(Model.LogoYolu))
+                        {
+                            <div class="mb-2 d-flex align-items-center gap-2">
+                                <img src="@Model.LogoYolu" alt="Mevcut Logo" class="team-logo-sm" />
+                                <small class="text-secondary">Mevcut logo</small>
+                            </div>
+                        }
+                        <input type="file" id="logoFile" name="logoFile" class="form-control" accept="image/*" />
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-portal">Güncelle</button>
+                        <a asp-action="Index" class="btn btn-portal-outline">İptal</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}

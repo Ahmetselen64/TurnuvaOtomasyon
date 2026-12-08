@@ -1,0 +1,176 @@
+is_global = true
+build_property.TargetFramework = net9.0
+build_property.TargetFramework = net9.0
+build_property.TargetPlatformMinVersion = 
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.TargetFrameworkIdentifier = .NETCoreApp
+build_property.TargetFrameworkVersion = v9.0
+build_property.EntryPointFilePath = 
+build_property.RootNamespace = TurnuvaOtomasyon
+build_property.RootNamespace = TurnuvaOtomasyon
+build_property.ProjectDir = C:\Users\HP\OneDrive\Masaüstü\Amatör Futbol Turnuva Yönetim Otomasyonu\TurnuvaOtomasyon\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 9.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = C:\Users\HP\OneDrive\Masaüstü\Amatör Futbol Turnuva Yönetim Otomasyonu\TurnuvaOtomasyon
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 9.0
+build_property.EnableCodeStyleSeverity = 
+
+[C:/Users/HP/OneDrive/Masaüstü/Amatör Futbol Turnuva Yönetim Otomasyonu/TurnuvaOtomasyon/Views/Account/AccessDenied.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxBY2Nlc3NEZW5pZWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/HP/OneDrive/Masaüstü/Amatör Futbol Turnuva Yönetim Otomasyonu/TurnuvaOtomasyon/Views/Account/Login.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxMb2dpbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/HP/OneDrive/Masaüstü/Amatör Futbol Turnuva Yönetim Otomasyonu/TurnuvaOtomasyon/Views/Home/IdealKadro.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJZGVhbEthZHJvLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/HP/OneDrive/Masaüstü/Amatör Futbol Turnuva Yönetim Otomasyonu/TurnuvaOtomasyon/Views/Home/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/HP/OneDrive/Masaüstü/Amatör Futbol Turnuva Yönetim Otomasyonu/TurnuvaOtomasyon/Views/Home/Privacy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcml2YWN5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/HP/OneDrive/Masaüstü/Amatör Futbol Turnuva Yönetim Otomasyonu/TurnuvaOtomasyon/Views/Mac/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWFjXENyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/HP/OneDrive/Masaüstü/Amatör Futbol Turnuva Yönetim Otomasyonu/TurnuvaOtomasyon/Views/Mac/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWFjXERldGFpbHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/HP/OneDrive/Masaüstü/Amatör Futbol Turnuva Yönetim Otomasyonu/TurnuvaOtomasyon/Views/Mac/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWFjXEVkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/HP/OneDrive/Masaüstü/Amatör Futbol Turnuva Yönetim Otomasyonu/TurnuvaOtomasyon/Views/Mac/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWFjXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/HP/OneDrive/Masaüstü/Amatör Futbol Turnuva Yönetim Otomasyonu/TurnuvaOtomasyon/Views/Oyuncu/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT3l1bmN1XENyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/HP/OneDrive/Masaüstü/Amatör Futbol Turnuva Yönetim Otomasyonu/TurnuvaOtomasyon/Views/Oyuncu/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT3l1bmN1XERldGFpbHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/HP/OneDrive/Masaüstü/Amatör Futbol Turnuva Yönetim Otomasyonu/TurnuvaOtomasyon/Views/Oyuncu/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT3l1bmN1XEVkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/HP/OneDrive/Masaüstü/Amatör Futbol Turnuva Yönetim Otomasyonu/TurnuvaOtomasyon/Views/Oyuncu/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT3l1bmN1XEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/HP/OneDrive/Masaüstü/Amatör Futbol Turnuva Yönetim Otomasyonu/TurnuvaOtomasyon/Views/Oyuncu/Karsilastir.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT3l1bmN1XEthcnNpbGFzdGlyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/HP/OneDrive/Masaüstü/Amatör Futbol Turnuva Yönetim Otomasyonu/TurnuvaOtomasyon/Views/Shared/Components/AsistKralligi/Default.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXENvbXBvbmVudHNcQXNpc3RLcmFsbGlnaVxEZWZhdWx0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/HP/OneDrive/Masaüstü/Amatör Futbol Turnuva Yönetim Otomasyonu/TurnuvaOtomasyon/Views/Shared/Components/EnIyiReyting/Default.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXENvbXBvbmVudHNcRW5JeWlSZXl0aW5nXERlZmF1bHQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/HP/OneDrive/Masaüstü/Amatör Futbol Turnuva Yönetim Otomasyonu/TurnuvaOtomasyon/Views/Shared/Components/GolKralligi/Default.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXENvbXBvbmVudHNcR29sS3JhbGxpZ2lcRGVmYXVsdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/HP/OneDrive/Masaüstü/Amatör Futbol Turnuva Yönetim Otomasyonu/TurnuvaOtomasyon/Views/Shared/Components/IdealKadro/Default.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXENvbXBvbmVudHNcSWRlYWxLYWRyb1xEZWZhdWx0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/HP/OneDrive/Masaüstü/Amatör Futbol Turnuva Yönetim Otomasyonu/TurnuvaOtomasyon/Views/Shared/Components/PuanDurumu/Default.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXENvbXBvbmVudHNcUHVhbkR1cnVtdVxEZWZhdWx0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/HP/OneDrive/Masaüstü/Amatör Futbol Turnuva Yönetim Otomasyonu/TurnuvaOtomasyon/Views/Shared/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/HP/OneDrive/Masaüstü/Amatör Futbol Turnuva Yönetim Otomasyonu/TurnuvaOtomasyon/Views/Shared/_Navbar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9OYXZiYXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/HP/OneDrive/Masaüstü/Amatör Futbol Turnuva Yönetim Otomasyonu/TurnuvaOtomasyon/Views/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/HP/OneDrive/Masaüstü/Amatör Futbol Turnuva Yönetim Otomasyonu/TurnuvaOtomasyon/Views/Takim/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGFraW1cQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/HP/OneDrive/Masaüstü/Amatör Futbol Turnuva Yönetim Otomasyonu/TurnuvaOtomasyon/Views/Takim/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGFraW1cRGV0YWlscy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/HP/OneDrive/Masaüstü/Amatör Futbol Turnuva Yönetim Otomasyonu/TurnuvaOtomasyon/Views/Takim/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGFraW1cRWRpdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/HP/OneDrive/Masaüstü/Amatör Futbol Turnuva Yönetim Otomasyonu/TurnuvaOtomasyon/Views/Takim/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGFraW1cSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/HP/OneDrive/Masaüstü/Amatör Futbol Turnuva Yönetim Otomasyonu/TurnuvaOtomasyon/Views/Turnuva/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVHVybnV2YVxDcmVhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/HP/OneDrive/Masaüstü/Amatör Futbol Turnuva Yönetim Otomasyonu/TurnuvaOtomasyon/Views/Turnuva/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVHVybnV2YVxEZXRhaWxzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/HP/OneDrive/Masaüstü/Amatör Futbol Turnuva Yönetim Otomasyonu/TurnuvaOtomasyon/Views/Turnuva/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVHVybnV2YVxFZGl0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/HP/OneDrive/Masaüstü/Amatör Futbol Turnuva Yönetim Otomasyonu/TurnuvaOtomasyon/Views/Turnuva/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVHVybnV2YVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/HP/OneDrive/Masaüstü/Amatör Futbol Turnuva Yönetim Otomasyonu/TurnuvaOtomasyon/Views/User/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXNlclxDcmVhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/HP/OneDrive/Masaüstü/Amatör Futbol Turnuva Yönetim Otomasyonu/TurnuvaOtomasyon/Views/User/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXNlclxFZGl0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/HP/OneDrive/Masaüstü/Amatör Futbol Turnuva Yönetim Otomasyonu/TurnuvaOtomasyon/Views/User/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXNlclxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/HP/OneDrive/Masaüstü/Amatör Futbol Turnuva Yönetim Otomasyonu/TurnuvaOtomasyon/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/HP/OneDrive/Masaüstü/Amatör Futbol Turnuva Yönetim Otomasyonu/TurnuvaOtomasyon/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/HP/OneDrive/Masaüstü/Amatör Futbol Turnuva Yönetim Otomasyonu/TurnuvaOtomasyon/Views/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-rxlq6w9b2n

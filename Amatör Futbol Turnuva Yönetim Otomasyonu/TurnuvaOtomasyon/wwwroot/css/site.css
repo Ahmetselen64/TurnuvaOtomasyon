@@ -1,0 +1,747 @@
+:root {
+    --navy-dark: #0b2545;
+    --navy-mid: #0f2d4a;
+    --petrol: #0f3b5c;
+    --ocean: #0284c7;
+    --ocean-dark: #0369a1;
+    --emerald: #059669;
+    --emerald-bright: #10b981;
+    --bg-page: #eef3f8;
+    --bg-card: #ffffff;
+    --bg-card-header: #f1f6fb;
+    --border-soft: #d6e1ec;
+    --border-strong: #bfd0e0;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+}
+
+body {
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 0.92rem;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+h1, h2, h3, h4, h5, h6,
+.font-display,
+.num-tabular {
+    font-family: 'Barlow', 'Inter', sans-serif;
+}
+
+.num-tabular,
+.table-portal td,
+.table-portal th,
+.table-standings td,
+.table-standings th {
+    font-variant-numeric: tabular-nums;
+}
+
+.portal-container {
+    width: 100%;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+
+/* Sticky Top Navbar (UEFA / BeIN Sports çizgisi) */
+.top-navbar {
+    background: linear-gradient(90deg, #0b2545 0%, #0f3b5c 100%);
+    border-bottom: 3px solid var(--emerald-bright);
+    min-height: 64px;
+    box-shadow: 0 3px 12px rgba(11, 37, 69, 0.16);
+}
+
+.top-navbar .navbar-brand {
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-family: 'Barlow', sans-serif;
+    font-weight: 800;
+    font-size: 1.15rem;
+    letter-spacing: 0.01em;
+}
+
+.brand-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 7px;
+    background-color: var(--emerald);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+}
+
+.top-navbar .nav-link {
+    color: #dbe7f3;
+    font-weight: 500;
+    font-size: 0.9rem;
+    padding: 0.45rem 0.85rem;
+    border-radius: 6px;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.top-navbar .nav-link:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.top-navbar .nav-link.active {
+    color: #ffffff;
+    background-color: rgba(16, 185, 129, 0.22);
+    font-weight: 600;
+}
+
+.top-navbar .dropdown-menu {
+    border: 1px solid var(--border-soft);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(11, 37, 69, 0.15);
+    padding: 0.4rem;
+}
+
+.top-navbar .dropdown-item {
+    border-radius: 6px;
+    font-size: 0.88rem;
+    padding: 0.48rem 0.85rem;
+    color: #1e293b;
+}
+
+.top-navbar .dropdown-item:hover {
+    background-color: #eef6ff;
+    color: var(--navy-dark);
+}
+
+/* Teknik AI Etiketi (Sparkle yok) */
+.ai-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    background-color: #e0f2fe;
+    color: #0369a1;
+    border: 1px solid #bae6fd;
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    padding: 0.1rem 0.45rem;
+    border-radius: 4px;
+    text-transform: uppercase;
+}
+
+.ai-tag-nav {
+    background-color: rgba(16, 185, 129, 0.22);
+    color: #a7f3d0;
+    border: 1px solid rgba(16, 185, 129, 0.45);
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 800;
+    padding: 0.05rem 0.35rem;
+    border-radius: 4px;
+    margin-right: 0.3rem;
+}
+
+/* Ana Sayfa Hero Banner */
+.hero-banner {
+    background: linear-gradient(135deg, #0b2545 0%, #0d3b59 60%, #0f5257 100%);
+    color: #ffffff;
+    border-radius: 12px;
+    padding: 1.75rem 2rem;
+    box-shadow: 0 6px 20px rgba(11, 37, 69, 0.14);
+}
+
+.hero-sezon-pill {
+    display: inline-block;
+    background-color: rgba(16, 185, 129, 0.2);
+    border: 1px solid rgba(16, 185, 129, 0.5);
+    color: #a7f3d0;
+    font-family: 'Barlow', sans-serif;
+    font-weight: 700;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.65rem;
+    border-radius: 4px;
+}
+
+.hero-stat-box {
+    background-color: rgba(11, 37, 69, 0.52);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 8px;
+    padding: 0.85rem 0.75rem;
+    text-align: center;
+    height: 100%;
+}
+
+.hero-stat-value {
+    font-family: 'Barlow', sans-serif;
+    font-size: 1.75rem;
+    font-weight: 800;
+    line-height: 1.1;
+    color: #ffffff;
+    font-variant-numeric: tabular-nums;
+}
+
+.hero-stat-label {
+    font-size: 0.75rem;
+    color: #cbd5e1;
+    margin-top: 0.2rem;
+    font-weight: 500;
+}
+
+/* Kartlar */
+.portal-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(11, 37, 69, 0.06);
+    overflow: hidden;
+}
+
+.portal-card-header {
+    background-color: var(--bg-card-header);
+    border-bottom: 1px solid var(--border-soft);
+    border-left: 4px solid var(--emerald);
+    padding: 0.78rem 1.1rem;
+    font-family: 'Barlow', sans-serif;
+    font-weight: 700;
+    font-size: 1.02rem;
+    color: var(--navy-dark);
+    letter-spacing: 0.01em;
+}
+
+.portal-card-header-blue {
+    border-left-color: var(--ocean);
+}
+
+/* Puan Durumu Tablosu */
+.table-standings {
+    margin-bottom: 0;
+    color: var(--text-primary);
+}
+
+.table-standings thead th {
+    background-color: var(--navy-mid);
+    color: #ffffff;
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: none;
+    padding: 0.7rem 0.85rem;
+    white-space: nowrap;
+}
+
+.table-standings tbody td {
+    padding: 0.68rem 0.85rem;
+    border-color: #e6eef5;
+    vertical-align: middle;
+}
+
+.table-standings tbody tr:hover {
+    background-color: #f8fbff;
+}
+
+.table-standings tbody tr.leader-team-row {
+    background-color: #f0fdf4;
+    border-left: 4px solid var(--emerald-bright);
+}
+
+/* Genel Tablolar */
+.table-portal {
+    margin-bottom: 0;
+    color: var(--text-primary);
+}
+
+.table-portal thead th {
+    background-color: #f1f6fb;
+    color: var(--navy-dark);
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid var(--border-soft);
+    padding: 0.68rem 0.9rem;
+    white-space: nowrap;
+}
+
+.table-portal tbody td {
+    padding: 0.65rem 0.9rem;
+    border-color: #e6eef5;
+    vertical-align: middle;
+}
+
+.table-portal tbody tr:hover {
+    background-color: #f8fbff;
+}
+
+/* Liderlik Kart Satırları */
+.leader-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.65rem 1.05rem;
+    border-bottom: 1px solid #e6eef5;
+    text-decoration: none;
+    color: var(--text-primary);
+    transition: background-color 0.12s ease;
+}
+
+.leader-row:last-child {
+    border-bottom: none;
+}
+
+.leader-row:hover {
+    background-color: #f4f9fd;
+    color: var(--navy-dark);
+}
+
+.leader-row.top-rank {
+    background-color: #f0fdf9;
+}
+
+.leader-rank {
+    font-family: 'Barlow', sans-serif;
+    font-weight: 800;
+    color: var(--text-muted);
+    width: 24px;
+    flex-shrink: 0;
+}
+
+.leader-stat-pill {
+    font-family: 'Barlow', sans-serif;
+    font-weight: 800;
+    font-size: 0.95rem;
+    padding: 0.14rem 0.55rem;
+    border-radius: 5px;
+    background-color: #e6f7f1;
+    color: var(--emerald);
+    border: 1px solid #a7f3d0;
+    font-variant-numeric: tabular-nums;
+}
+
+.leader-stat-pill-blue {
+    background-color: #e0f2fe;
+    color: var(--ocean-dark);
+    border-color: #bae6fd;
+}
+
+.leader-stat {
+    font-family: 'Barlow', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--navy-dark);
+    font-variant-numeric: tabular-nums;
+}
+
+/* AI Analiz Kutusu & Maddeleri */
+.ai-insight-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    padding: 0.7rem 0.85rem;
+    border-radius: 8px;
+    background-color: #f8fbff;
+    border: 1px solid #e2ecf5;
+}
+
+.ai-insight-icon {
+    color: var(--ocean);
+    font-size: 1.05rem;
+    margin-top: 0.1rem;
+    flex-shrink: 0;
+}
+
+.ai-insight-icon-green {
+    color: var(--emerald);
+}
+
+/* Özet Şeridi (Oyuncu Detay vb.) */
+.summary-strip {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(11, 37, 69, 0.05);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 0.7rem 0.5rem;
+}
+
+.summary-strip-item {
+    display: flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    padding: 0.2rem 1.25rem;
+    border-right: 1px solid var(--border-soft);
+}
+
+.summary-strip-item:last-child {
+    border-right: none;
+}
+
+.summary-strip-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.summary-strip-value {
+    font-family: 'Barlow', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--navy-dark);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Butonlar */
+.btn-portal {
+    background-color: var(--emerald);
+    border-color: var(--emerald);
+    color: #ffffff;
+    font-weight: 600;
+    border-radius: 6px;
+}
+
+.btn-portal:hover {
+    background-color: #047857;
+    border-color: #047857;
+    color: #ffffff;
+}
+
+.btn-portal-blue {
+    background-color: var(--ocean);
+    border-color: var(--ocean);
+    color: #ffffff;
+    font-weight: 600;
+    border-radius: 6px;
+}
+
+.btn-portal-blue:hover {
+    background-color: var(--ocean-dark);
+    border-color: var(--ocean-dark);
+    color: #ffffff;
+}
+
+.btn-portal-outline {
+    background-color: #ffffff;
+    border: 1px solid var(--border-strong);
+    color: var(--navy-dark);
+    font-weight: 500;
+    border-radius: 6px;
+}
+
+.btn-portal-outline:hover {
+    background-color: #f1f6fb;
+    border-color: var(--ocean);
+    color: var(--navy-dark);
+}
+
+/* Formlar */
+.form-control, .form-select {
+    background-color: #ffffff;
+    border: 1px solid var(--border-strong);
+    color: var(--text-primary);
+    border-radius: 6px;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--ocean);
+    box-shadow: 0 0 0 0.16rem rgba(2, 132, 199, 0.18);
+}
+
+.form-label {
+    color: var(--navy-dark);
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+/* Logo ve Fotoğraflar */
+.team-logo-sm {
+    width: 28px;
+    height: 28px;
+    border-radius: 5px;
+    object-fit: cover;
+    border: 1px solid var(--border-soft);
+    background-color: #f8fbff;
+    flex-shrink: 0;
+}
+
+.team-logo-lg {
+    width: 90px;
+    height: 90px;
+    border-radius: 8px;
+    object-fit: cover;
+    border: 2px solid var(--border-soft);
+    background-color: #f8fbff;
+}
+
+.player-avatar-sm {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid var(--border-soft);
+    background-color: #eef3f8;
+    flex-shrink: 0;
+}
+
+.player-avatar-lg {
+    width: 112px;
+    height: 112px;
+    border-radius: 8px;
+    object-fit: cover;
+    border: 2px solid var(--border-soft);
+    background-color: #eef3f8;
+}
+
+.avatar-placeholder {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #e2ecf5;
+    color: var(--navy-dark);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 800;
+}
+
+/* Skor & Maç Kutuları */
+.score-box {
+    display: inline-block;
+    background-color: var(--navy-dark);
+    color: #ffffff;
+    font-family: 'Barlow', sans-serif;
+    font-weight: 800;
+    font-size: 0.95rem;
+    padding: 0.18rem 0.65rem;
+    border-radius: 5px;
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+}
+
+.vs-box {
+    display: inline-block;
+    background-color: #f1f6fb;
+    border: 1px solid var(--border-strong);
+    color: var(--navy-dark);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 800;
+    font-size: 0.82rem;
+    padding: 0.16rem 0.58rem;
+    border-radius: 5px;
+}
+
+/* Gerçek Futbol Kartları */
+.card-yellow {
+    display: inline-block;
+    background-color: #facc15;
+    color: #1e293b;
+    font-weight: 700;
+    font-size: 0.72rem;
+    padding: 0.1rem 0.4rem;
+    border-radius: 3px;
+    border: 1px solid #eab308;
+}
+
+.card-red {
+    display: inline-block;
+    background-color: #dc2626;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.72rem;
+    padding: 0.1rem 0.4rem;
+    border-radius: 3px;
+}
+
+/* Son 5 Maç Form Kutuları */
+.form-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 21px;
+    height: 21px;
+    border-radius: 4px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.73rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+.form-badge-g { background-color: #059669; }
+.form-badge-b { background-color: #64748b; }
+.form-badge-m { background-color: #dc2626; }
+
+/* Maçın Adamı Şeridi */
+.motm-strip {
+    background-color: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-left: 4px solid var(--emerald);
+    border-radius: 8px;
+}
+
+/* 2D Yeşil Futbol Sahası (#1e6f43 / #195e38 zengin saha yeşili) */
+.tactical-pitch {
+    position: relative;
+    width: 100%;
+    height: 550px;
+    border-radius: 8px;
+    background: repeating-linear-gradient(
+        0deg,
+        #1e6f43 0px,
+        #1e6f43 46px,
+        #195e38 46px,
+        #195e38 92px
+    );
+    border: 2px solid rgba(255, 255, 255, 0.92);
+    overflow: hidden;
+}
+
+.pitch-half-line {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background-color: rgba(255, 255, 255, 0.85);
+}
+
+.pitch-center-circle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 108px;
+    height: 108px;
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.pitch-center-dot {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 7px;
+    height: 7px;
+    background-color: #ffffff;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.pitch-penalty-top {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 44%;
+    height: 78px;
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    border-top: none;
+    transform: translateX(-50%);
+}
+
+.pitch-penalty-bottom {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 44%;
+    height: 78px;
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    border-bottom: none;
+    transform: translateX(-50%);
+}
+
+.pitch-player-node {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 5;
+    transition: transform 0.12s ease;
+}
+
+.pitch-player-node:hover {
+    transform: translate(-50%, -50%) scale(1.08);
+    z-index: 10;
+}
+
+.pitch-jersey {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--navy-dark);
+    border: 2px solid #ffffff;
+    color: #ffffff;
+    font-family: 'Barlow', sans-serif;
+    font-weight: 800;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-shadow: 0 3px 8px rgba(11, 37, 69, 0.45);
+}
+
+.pitch-rating-badge {
+    position: absolute;
+    top: -7px;
+    right: -13px;
+    background-color: var(--emerald-bright);
+    color: #ffffff;
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 800;
+    padding: 0 5px;
+    border-radius: 4px;
+    border: 1px solid #ffffff;
+}
+
+.pitch-player-label {
+    margin-top: 4px;
+    background-color: var(--navy-dark);
+    color: #ffffff;
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 1px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+}
+
+.pitch-team-sub {
+    margin-top: 2px;
+    background-color: rgba(255, 255, 255, 0.94);
+    color: var(--navy-dark);
+    font-size: 0.63rem;
+    font-weight: 700;
+    padding: 0 6px;
+    border-radius: 3px;
+    white-space: nowrap;
+}
+
+/* Sayfalama */
+.pagination .page-link {
+    background-color: #ffffff;
+    border-color: var(--border-strong);
+    color: var(--navy-dark);
+}
+
+.pagination .page-item.active .page-link {
+    background-color: var(--navy-dark);
+    border-color: var(--navy-dark);
+    color: #ffffff;
+}
+
+.portal-footer {
+    background-color: #ffffff;
+    border-top: 1px solid var(--border-soft);
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    margin-top: auto;
+}

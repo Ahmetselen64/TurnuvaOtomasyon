@@ -1,0 +1,18 @@
+@{
+    ViewData["Title"] = "AI İdeal Kadro";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <div>
+        <div class="d-flex align-items-center gap-2">
+            <h4 class="fw-bold mb-0">AI İdeal Kadro</h4>
+            <span class="ai-tag"><i class="bi bi-cpu"></i> AI</span>
+        </div>
+        <p class="text-secondary small mb-0">Turnuvadaki aktif takımlardan her mevkide en yüksek reyting ortalamasına sahip oyuncular otomatik seçildi</p>
+    </div>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-portal-outline btn-sm">
+        <i class="bi bi-arrow-left me-1"></i> Ana Sayfa
+    </a>
+</div>
+
+@await Component.InvokeAsync("IdealKadro")

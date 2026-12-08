@@ -1,0 +1,211 @@
+@model List<TurnuvaOtomasyon.Models.Oyuncu>
+@{
+    ViewData["Title"] = "Oyuncular";
+    var adFilter = ViewData["AdFilter"]?.ToString();
+    var mevkiFilter = ViewData["MevkiFilter"]?.ToString();
+    var takimIdFilter = ViewData["TakimIdFilter"] as int?;
+    int currentPage = (int)(ViewData["CurrentPage"] ?? 1);
+    int totalPages = (int)(ViewData["TotalPages"] ?? 1);
+    int totalCount = (int)(ViewData["TotalCount"] ?? 0);
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h4 class="fw-bold mb-0">Oyuncular</h4>
+        <p class="text-secondary small mb-0">Toplam <strong class="text-dark">@totalCount</strong> oyuncu listeleniyor</p>
+    </div>
+    @if (User.IsInRole("Admin"))
+    {
+        <a asp-action="Create" class="btn btn-portal btn-sm">
+            <i class="bi bi-plus-lg me-1"></i> Yeni Oyuncu Ekle
+        </a>
+    }
+</div>
+
+<!-- Çoklu Filtreleme Formu -->
+<div class="portal-card p-3 mb-3">
+    <form asp-action="Index" method="get" class="row g-2 align-items-end">
+        <div class="col-md-4">
+            <label for="ad" class="form-label small">Ad / Soyad Ara</label>
+            <input type="text" id="ad" name="ad" value="@adFilter" class="form-control form-control-sm" placeholder="Oyuncu adı yazın..." />
+        </div>
+        <div class="col-md-3">
+            <label for="mevki" class="form-label small">Mevki</label>
+            <select id="mevki" name="mevki" asp-items="ViewBag.Mevkiler" class="form-select form-select-sm">
+                <option value="">Tüm Mevkiler</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label for="takimId" class="form-label small">Takım</label>
+            <select id="takimId" name="takimId" asp-items="ViewBag.Takimlar" class="form-select form-select-sm">
+                <option value="">Tüm Takımlar</option>
+            </select>
+        </div>
+        <div class="col-md-2 d-flex gap-2">
+            <button type="submit" class="btn btn-portal btn-sm flex-grow-1">Filtrele</button>
+            <a asp-action="Index" class="btn btn-portal-outline btn-sm" title="Filtreleri Temizle">
+                <i class="bi bi-x-lg"></i>
+            </a>
+        </div>
+    </form>
+</div>
+
+<!-- Oyuncu Tablosu -->
+<div class="portal-card">
+    <div class="table-responsive">
+        <table class="table table-portal align-middle">
+            <thead>
+                <tr>
+                    <th>Oyuncu</th>
+                    <th class="text-center">No</th>
+                    <th>Mevki</th>
+                    <th>Takım</th>
+                    <th class="text-center">Yaş</th>
+                    <th class="text-center">Gol</th>
+                    <th class="text-center">Asist</th>
+                    <th class="text-center">Durum</th>
+                    <th class="text-end">İşlemler</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="9" class="text-center text-secondary py-4">Filtre kriterlerine uygun oyuncu bulunamadı.</td>
+                    </tr>
+                }
+                else
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                <a asp-action="Details" asp-route-id="@item.OyuncuId" class="text-decoration-none text-dark d-flex align-items-center gap-2">
+                                    @if (!string.IsNullOrEmpty(item.ResimYolu))
+                                    {
+                                        <img src="@item.ResimYolu" alt="@item.Ad @item.Soyad" class="player-avatar-sm" />
+                                    }
+                                    <span class="fw-semibold">@item.Ad @item.Soyad</span>
+                                </a>
+                            </td>
+                            <td class="text-center text-secondary fw-semibold">#@item.FormaNo</td>
+                            <td class="small text-secondary">@item.Mevki</td>
+                            <td class="small fw-medium text-dark">@item.Takim?.TakimAdi</td>
+                            <td class="text-center">@item.Yas</td>
+                            <td class="text-center fw-bold text-dark">@item.GolSayisi</td>
+                            <td class="text-center fw-semibold text-secondary">@item.AsistSayisi</td>
+                            <td class="text-center">
+                                @if (User.IsInRole("Admin"))
+                                {
+                                    <button type="button"
+                                            class="btn btn-sm py-0 px-2 ajax-durum-btn @(item.Durum == 1 ? "btn-outline-success" : "btn-outline-danger")"
+                                            data-id="@item.OyuncuId"
+                                            title="Durumu değiştirmek için tıklayın">
+                                        @(item.Durum == 1 ? "Kadroda" : "Cezalı / Sakat")
+                                    </button>
+                                }
+                                else
+                                {
+                                    if (item.Durum == 1)
+                                    {
+                                        <span class="small fw-semibold text-success">Kadroda</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="small fw-semibold text-danger">Cezalı / Sakat</span>
+                                    }
+                                }
+                            </td>
+                            <td class="text-end">
+                                <a asp-action="Details" asp-route-id="@item.OyuncuId" class="btn btn-portal-outline btn-sm py-0 px-2">
+                                    Detay
+                                </a>
+                                @if (User.IsInRole("Admin"))
+                                {
+                                    <a asp-action="Edit" asp-route-id="@item.OyuncuId" class="btn btn-portal-outline btn-sm py-0 px-2" title="Düzenle">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <form asp-action="Delete" asp-route-id="@item.OyuncuId" method="post" class="d-inline"
+                                          onsubmit="return confirm('Bu oyuncuyu silmek istediğinize emin misiniz?');">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-outline-danger btn-sm py-0 px-2" title="Sil">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </form>
+                                }
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Sayfalama -->
+@if (totalPages > 1)
+{
+    <nav class="mt-3 d-flex justify-content-center" aria-label="Oyuncu Sayfalama">
+        <ul class="pagination pagination-sm mb-0">
+            <li class="page-item @(currentPage == 1 ? "disabled" : "")">
+                <a class="page-link" asp-action="Index"
+                   asp-route-page="@(currentPage - 1)"
+                   asp-route-ad="@adFilter"
+                   asp-route-mevki="@mevkiFilter"
+                   asp-route-takimId="@takimIdFilter">Önceki</a>
+            </li>
+            @for (int i = 1; i <= totalPages; i++)
+            {
+                <li class="page-item @(i == currentPage ? "active" : "")">
+                    <a class="page-link" asp-action="Index"
+                       asp-route-page="@i"
+                       asp-route-ad="@adFilter"
+                       asp-route-mevki="@mevkiFilter"
+                       asp-route-takimId="@takimIdFilter">@i</a>
+                </li>
+            }
+            <li class="page-item @(currentPage == totalPages ? "disabled" : "")">
+                <a class="page-link" asp-action="Index"
+                   asp-route-page="@(currentPage + 1)"
+                   asp-route-ad="@adFilter"
+                   asp-route-mevki="@mevkiFilter"
+                   asp-route-takimId="@takimIdFilter">Sonraki</a>
+            </li>
+        </ul>
+    </nav>
+}
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $('.ajax-durum-btn').on('click', function () {
+                var btn = $(this);
+                var oyuncuId = btn.data('id');
+                btn.prop('disabled', true);
+
+                $.ajax({
+                    url: '@Url.Action("DurumDegistir", "Oyuncu")',
+                    type: 'POST',
+                    data: { id: oyuncuId },
+                    success: function (res) {
+                        if (res.success) {
+                            if (res.durum === 1) {
+                                btn.removeClass('btn-outline-danger').addClass('btn-outline-success').text('Kadroda');
+                            } else {
+                                btn.removeClass('btn-outline-success').addClass('btn-outline-danger').text('Cezalı / Sakat');
+                            }
+                        } else {
+                            alert(res.message || 'Durum güncellenemedi.');
+                        }
+                    },
+                    error: function () {
+                        alert('Sunucu ile iletişim sırasında hata oluştu.');
+                    },
+                    complete: function () {
+                        btn.prop('disabled', false);
+                    }
+                });
+            });
+        });
+    </script>
+}

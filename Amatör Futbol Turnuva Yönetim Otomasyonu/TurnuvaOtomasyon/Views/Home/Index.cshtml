@@ -1,0 +1,192 @@
+﻿@using TurnuvaOtomasyon.Models
+@using TurnuvaOtomasyon.Services
+@{
+    ViewData["Title"] = "Ana Sayfa";
+    var yaklasanMaclar = ViewBag.YaklasanMaclar as List<Mac> ?? new List<Mac>();
+    var sonMaclar = ViewBag.SonMaclar as List<Mac> ?? new List<Mac>();
+    var aiAnaliz = ViewBag.AiTurnuvaAnaliz as AiTurnuvaAnalizSonuc;
+}
+
+<!-- Turnuva Başlık Hero Banner -->
+<section class="hero-banner mb-4">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+            <span class="hero-sezon-pill mb-2">Sezon @ViewBag.AktifTurnuvaSezon</span>
+            <h2 class="fw-bold mb-2 text-white">@ViewBag.AktifTurnuvaAdi</h2>
+            <p class="mb-3 small" style="color: #cbd5e1; max-width: 560px;">
+                Canlı puan durumu, maç merkezi performans verileri, oyuncu reyting grafikleri ve yapay zekâ destekli turnuva analizleri tek merkezde.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+                <a asp-controller="Mac" asp-action="Index" class="btn btn-portal btn-sm px-3 py-2">
+                    <i class="bi bi-calendar3 me-1"></i> Fikstürü Gör
+                </a>
+                <a asp-controller="Home" asp-action="IdealKadro" class="btn btn-outline-light btn-sm px-3 py-2">
+                    <i class="bi bi-cpu me-1"></i> AI İdeal Kadro
+                </a>
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="row g-2">
+                <div class="col-6 col-sm-3 col-lg-6">
+                    <div class="hero-stat-box">
+                        <div class="hero-stat-value">@ViewBag.TurnuvaSayisi</div>
+                        <div class="hero-stat-label">Aktif Turnuva</div>
+                    </div>
+                </div>
+                <div class="col-6 col-sm-3 col-lg-6">
+                    <div class="hero-stat-box">
+                        <div class="hero-stat-value">@ViewBag.TakimSayisi</div>
+                        <div class="hero-stat-label">Takım</div>
+                    </div>
+                </div>
+                <div class="col-6 col-sm-3 col-lg-6">
+                    <div class="hero-stat-box">
+                        <div class="hero-stat-value">@ViewBag.OyuncuSayisi</div>
+                        <div class="hero-stat-label">Oyuncu</div>
+                    </div>
+                </div>
+                <div class="col-6 col-sm-3 col-lg-6">
+                    <div class="hero-stat-box">
+                        <div class="hero-stat-value">@ViewBag.OynananMacSayisi</div>
+                        <div class="hero-stat-label">Oynanan Maç</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Puan Durumu + AI Turnuva Analizi -->
+<div class="row g-4 mb-4">
+    <div class="col-lg-7">
+        @await Component.InvokeAsync("PuanDurumu")
+    </div>
+    <div class="col-lg-5">
+        <div class="portal-card h-100 d-flex flex-column">
+            <div class="portal-card-header portal-card-header-blue d-flex align-items-center justify-content-between">
+                <span><i class="bi bi-cpu me-2" style="color:#0284c7;"></i>AI Turnuva Analizi</span>
+                <span class="ai-tag"><i class="bi bi-graph-up-arrow"></i> AI</span>
+            </div>
+            <div class="p-3 d-flex flex-column gap-2 flex-grow-1">
+                @if (aiAnaliz != null)
+                {
+                    <div class="ai-insight-item">
+                        <i class="bi bi-graph-up-arrow ai-insight-icon ai-insight-icon-green"></i>
+                        <div>
+                            <div class="fw-bold small text-dark">En Formda Takım &amp; Gol Ortalaması</div>
+                            <div class="small text-secondary">@aiAnaliz.EnFormdaTakimOzeti</div>
+                        </div>
+                    </div>
+
+                    <div class="ai-insight-item">
+                        <i class="bi bi-bullseye ai-insight-icon"></i>
+                        <div>
+                            <div class="fw-bold small text-dark">Turnuvanın Öne Çıkan Yıldızı</div>
+                            <div class="small text-secondary">
+                                @aiAnaliz.OneCikanYildizOzeti
+                                @if (aiAnaliz.OneCikanYildizId.HasValue)
+                                {
+                                    <a asp-controller="Oyuncu" asp-action="Details" asp-route-id="@aiAnaliz.OneCikanYildizId"
+                                       class="ms-1 text-decoration-none fw-semibold" style="color:#0284c7;">Profili Gör &rarr;</a>
+                                }
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ai-insight-item">
+                        <i class="bi bi-shield-exclamation ai-insight-icon @(aiAnaliz.CezaliSayisi > 0 ? "text-danger" : "ai-insight-icon-green")"></i>
+                        <div>
+                            <div class="fw-bold small text-dark">Disiplin &amp; Kart Durumu Özeti</div>
+                            <div class="small text-secondary">@aiAnaliz.DisiplinOzeti</div>
+                        </div>
+                    </div>
+                }
+
+                <div class="mt-auto pt-2 d-flex flex-wrap gap-2">
+                    <a asp-controller="Home" asp-action="IdealKadro" class="btn btn-portal btn-sm flex-grow-1">
+                        <i class="bi bi-diagram-3 me-1"></i> AI İdeal Kadroyu İncele
+                    </a>
+                    <a asp-controller="Oyuncu" asp-action="Karsilastir" class="btn btn-portal-blue btn-sm flex-grow-1">
+                        <i class="bi bi-arrow-left-right me-1"></i> Oyuncu Karşılaştır
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 3 Eşit Sütun Liderlik Kartları -->
+<div class="row g-4 mb-4">
+    <div class="col-lg-4">
+        @await Component.InvokeAsync("GolKralligi")
+    </div>
+    <div class="col-lg-4">
+        @await Component.InvokeAsync("AsistKralligi")
+    </div>
+    <div class="col-lg-4">
+        @await Component.InvokeAsync("EnIyiReyting")
+    </div>
+</div>
+
+<!-- Son Oynanan ve Yaklaşan Maçlar -->
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="portal-card">
+            <div class="portal-card-header d-flex align-items-center justify-content-between">
+                <span>Son Oynanan Maçlar</span>
+                <a asp-controller="Mac" asp-action="Index" class="btn btn-portal-outline btn-sm py-0 px-2" style="font-size:0.78rem;">Tüm Fikstür</a>
+            </div>
+            <div>
+                @if (!sonMaclar.Any())
+                {
+                    <div class="text-center text-secondary py-4 small">Henüz oynanan maç bulunmuyor.</div>
+                }
+                else
+                {
+                    foreach (var mac in sonMaclar)
+                    {
+                        <a asp-controller="Mac" asp-action="Details" asp-route-id="@mac.MacId"
+                           class="d-flex align-items-center justify-content-between px-3 py-2 border-bottom text-decoration-none text-dark">
+                            <div class="text-end fw-semibold small" style="width:38%;">@(mac.EvSahibiTakim?.TakimAdi ?? "Takım")</div>
+                            <div class="text-center" style="width:24%;">
+                                <span class="score-box">@mac.EvSahibiSkor - @mac.DeplasmanSkor</span>
+                                <div class="text-secondary mt-1" style="font-size:0.7rem;">@mac.MacTarihi.ToString("dd.MM.yyyy")</div>
+                            </div>
+                            <div class="text-start fw-semibold small" style="width:38%;">@(mac.DeplasmanTakim?.TakimAdi ?? "Takım")</div>
+                        </a>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="portal-card">
+            <div class="portal-card-header portal-card-header-blue d-flex align-items-center justify-content-between">
+                <span>Yaklaşan Maçlar</span>
+                <a asp-controller="Mac" asp-action="Index" class="btn btn-portal-outline btn-sm py-0 px-2" style="font-size:0.78rem;">Fikstüre Git</a>
+            </div>
+            <div>
+                @if (!yaklasanMaclar.Any())
+                {
+                    <div class="text-center text-secondary py-4 small">Planlanmış yaklaşan maç bulunmuyor.</div>
+                }
+                else
+                {
+                    foreach (var mac in yaklasanMaclar)
+                    {
+                        <a asp-controller="Mac" asp-action="Details" asp-route-id="@mac.MacId"
+                           class="d-flex align-items-center justify-content-between px-3 py-2 border-bottom text-decoration-none text-dark">
+                            <div class="text-end fw-semibold small" style="width:38%;">@(mac.EvSahibiTakim?.TakimAdi ?? "Takım")</div>
+                            <div class="text-center" style="width:24%;">
+                                <span class="vs-box">VS</span>
+                                <div class="text-secondary mt-1" style="font-size:0.7rem;">@mac.MacTarihi.ToString("dd.MM.yyyy HH:mm")</div>
+                            </div>
+                            <div class="text-start fw-semibold small" style="width:38%;">@(mac.DeplasmanTakim?.TakimAdi ?? "Takım")</div>
+                        </a>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,86 @@
+@model TurnuvaOtomasyon.Models.Mac
+@{
+    ViewData["Title"] = "Maç Düzenle / Skor Gir";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="portal-card">
+            <div class="portal-card-header">Maç Düzenle / Skor Gir</div>
+            <div class="p-4">
+                <form asp-action="Edit" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="MacId" />
+                    <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="TurnuvaId" class="form-label"></label>
+                        <select asp-for="TurnuvaId" asp-items="ViewBag.Turnuvalar" class="form-select"></select>
+                        <span asp-validation-for="TurnuvaId" class="text-danger small"></span>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="EvSahibiTakimId" class="form-label"></label>
+                            <select asp-for="EvSahibiTakimId" asp-items="ViewBag.EvSahibiTakimlar" class="form-select"></select>
+                            <span asp-validation-for="EvSahibiTakimId" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="DeplasmanTakimId" class="form-label"></label>
+                            <select asp-for="DeplasmanTakimId" asp-items="ViewBag.DeplasmanTakimlar" class="form-select"></select>
+                            <span asp-validation-for="DeplasmanTakimId" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="MacTarihi" class="form-label"></label>
+                            <input asp-for="MacTarihi" type="datetime-local" class="form-control"
+                                   value="@Model.MacTarihi.ToString("yyyy-MM-ddTHH:mm")" />
+                            <span asp-validation-for="MacTarihi" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="OynandiMi" class="form-label">Maç Durumu</label>
+                            <select asp-for="OynandiMi" id="OynandiMi" class="form-select">
+                                <option value="0">Oynanacak (Planlandı)</option>
+                                <option value="1">Oynandı (Skor Gir)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-4" id="skorAlani">
+                        <div class="col-md-6">
+                            <label asp-for="EvSahibiSkor" class="form-label"></label>
+                            <input asp-for="EvSahibiSkor" type="number" min="0" class="form-control" />
+                            <span asp-validation-for="EvSahibiSkor" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="DeplasmanSkor" class="form-label"></label>
+                            <input asp-for="DeplasmanSkor" type="number" min="0" class="form-control" />
+                            <span asp-validation-for="DeplasmanSkor" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-portal">Güncelle</button>
+                        <a asp-action="Index" class="btn btn-portal-outline">İptal</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+    <script>
+        function toggleSkor() {
+            var oynandi = $('#OynandiMi').val() === '1';
+            $('#skorAlani').toggle(oynandi);
+        }
+        $(document).ready(function () {
+            toggleSkor();
+            $('#OynandiMi').on('change', toggleSkor);
+        });
+    </script>
+}

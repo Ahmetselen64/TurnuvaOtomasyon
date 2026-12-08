@@ -1,0 +1,302 @@
+@model TurnuvaOtomasyon.Models.Oyuncu
+@using TurnuvaOtomasyon.Models
+@using TurnuvaOtomasyon.Services
+@using System.Text.Json
+@{
+    ViewData["Title"] = $"{Model.Ad} {Model.Soyad}";
+    var performanslar = ViewBag.PerformansGecmisi as List<MacPerformans> ?? new List<MacPerformans>();
+    var aiScout = ViewBag.AiScout as AiScoutRaporSonuc;
+    int macSayisi = (int)(ViewBag.MacSayisi ?? 0);
+    int toplamGol = (int)(ViewBag.ToplamGol ?? Model.GolSayisi);
+    int toplamAsist = (int)(ViewBag.ToplamAsist ?? Model.AsistSayisi);
+    double ortReyting = (double)(ViewBag.OrtalamaReyting ?? 0.0);
+    int toplamSari = (int)(ViewBag.ToplamSariKart ?? 0);
+    int toplamKirmizi = (int)(ViewBag.ToplamKirmiziKart ?? 0);
+
+    var chartLabels = performanslar.Select(p =>
+    {
+        var rakip = p.Mac!.EvSahibiTakimId == Model.TakimId
+            ? (p.Mac.DeplasmanTakim?.TakimAdi ?? "Rakip")
+            : (p.Mac.EvSahibiTakim?.TakimAdi ?? "Rakip");
+        return $"{p.Mac.MacTarihi:dd.MM} vs {rakip}";
+    }).ToList();
+
+    var chartData = performanslar.Select(p => p.Reyting).ToList();
+}
+
+<!-- Oyuncu Profil Başlığı -->
+<div class="portal-card p-4 mb-3">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <div class="d-flex align-items-center gap-3">
+            @if (!string.IsNullOrEmpty(Model.ResimYolu))
+            {
+                <img src="@Model.ResimYolu" alt="@Model.Ad @Model.Soyad" class="player-avatar-lg" />
+            }
+            else
+            {
+                <div class="player-avatar-lg avatar-placeholder fs-2">
+                    #@Model.FormaNo
+                </div>
+            }
+            <div>
+                <div class="text-secondary small fw-semibold mb-1">
+                    Forma #@Model.FormaNo &bull; @Model.Mevki &bull; Yaş: @Model.Yas
+                </div>
+                <h3 class="fw-bold text-dark mb-1">@Model.Ad @Model.Soyad</h3>
+                <div class="d-flex align-items-center gap-3 small">
+                    <a asp-controller="Takim" asp-action="Details" asp-route-id="@Model.TakimId" class="text-success text-decoration-none fw-semibold">
+                        @(Model.Takim?.TakimAdi ?? "Takım")
+                    </a>
+                    <span class="text-secondary">|</span>
+                    @if (Model.Durum == 1)
+                    {
+                        <span class="fw-semibold text-success">Kadroda</span>
+                    }
+                    else
+                    {
+                        <span class="fw-semibold text-danger">Cezalı / Sakat</span>
+                    }
+                </div>
+            </div>
+        </div>
+        <div class="d-flex gap-2">
+            <a asp-action="Karsilastir" asp-route-oyuncu1Id="@Model.OyuncuId" class="btn btn-portal-outline btn-sm">
+                Karşılaştır
+            </a>
+            @if (User.IsInRole("Admin"))
+            {
+                <a asp-action="Edit" asp-route-id="@Model.OyuncuId" class="btn btn-portal-outline btn-sm">
+                    Düzenle
+                </a>
+            }
+            <a asp-action="Index" class="btn btn-portal-outline btn-sm">
+                <i class="bi bi-arrow-left me-1"></i> Listeye Dön
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Sade İstatistik Şeridi -->
+<div class="summary-strip mb-4">
+    <div class="summary-strip-item">
+        <span class="summary-strip-label">Maç:</span>
+        <span class="summary-strip-value">@macSayisi</span>
+    </div>
+    <div class="summary-strip-item">
+        <span class="summary-strip-label">Gol:</span>
+        <span class="summary-strip-value">@toplamGol</span>
+    </div>
+    <div class="summary-strip-item">
+        <span class="summary-strip-label">Asist:</span>
+        <span class="summary-strip-value">@toplamAsist</span>
+    </div>
+    <div class="summary-strip-item">
+        <span class="summary-strip-label">Ort. Reyting:</span>
+        <span class="summary-strip-value text-success">@(ortReyting > 0 ? ortReyting.ToString("0.00") : "-")</span>
+    </div>
+    <div class="summary-strip-item">
+        <span class="summary-strip-label">Sarı Kart:</span>
+        <span class="summary-strip-value">@toplamSari</span>
+    </div>
+    <div class="summary-strip-item">
+        <span class="summary-strip-label">Kırmızı Kart:</span>
+        <span class="summary-strip-value text-danger">@toplamKirmizi</span>
+    </div>
+</div>
+
+@if (aiScout != null)
+{
+    <!-- AI Scout Raporu -->
+    <div class="portal-card mb-4">
+        <div class="portal-card-header portal-card-header-blue d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div class="d-flex align-items-center gap-2">
+                <i class="bi bi-cpu" style="color:#0284c7;"></i>
+                <span>AI Scout Raporu</span>
+                <span class="ai-tag"><i class="bi bi-graph-up-arrow"></i> AI</span>
+            </div>
+            <span class="small fw-bold @(aiScout.FormEtiketi.Contains("Yükselişte") ? "text-success" : aiScout.FormEtiketi.Contains("Düşüşte") ? "text-danger" : "text-primary")">
+                Form: @aiScout.FormEtiketi
+            </span>
+        </div>
+        <div class="p-4">
+            <p class="text-dark mb-3">@aiScout.MevkiKatkiYorumu</p>
+
+            <div class="p-2 px-3 rounded mb-3 small @(aiScout.DisiplinRiskiVar ? "bg-danger bg-opacity-10 border-start border-3 border-danger text-danger" : "bg-light border-start border-3 border-success text-secondary")">
+                <strong class="text-dark">Disiplin Analizi:</strong> @aiScout.DisiplinUyarisi
+            </div>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="p-3 rounded bg-light border h-100">
+                        <div class="fw-bold text-success small mb-2 text-uppercase">Güçlü Yönler</div>
+                        <ul class="mb-0 ps-3 small text-secondary">
+                            @foreach (var g in aiScout.GucluYonler)
+                            {
+                                <li class="mb-1">@g</li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="p-3 rounded bg-light border h-100">
+                        <div class="fw-bold text-dark small mb-2 text-uppercase">Gelişim / Risk Alanları</div>
+                        <ul class="mb-0 ps-3 small text-secondary">
+                            @foreach (var r in aiScout.GelisimRiskAlanlari)
+                            {
+                                <li class="mb-1">@r</li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<!-- Chart.js Reyting Değişim Grafiği (Açık Tema) -->
+<div class="portal-card mb-4">
+    <div class="portal-card-header">
+        Maçlara Göre Reyting Değişimi (0 - 10)
+    </div>
+    <div class="p-4">
+        @if (!performanslar.Any())
+        {
+            <div class="text-center text-secondary py-4 small">Henüz maç performans kaydı olmadığı için grafik oluşturulamadı.</div>
+        }
+        else
+        {
+            <div style="height: 280px;">
+                <canvas id="reytingChart"></canvas>
+            </div>
+        }
+    </div>
+</div>
+
+<!-- Maç Bazlı Performans Geçmişi Tablosu -->
+<div class="portal-card">
+    <div class="portal-card-header">
+        Maç Bazlı Performans Geçmişi
+    </div>
+    <div class="table-responsive">
+        <table class="table table-portal align-middle">
+            <thead>
+                <tr>
+                    <th>Tarih</th>
+                    <th>Maç</th>
+                    <th class="text-center">Skor</th>
+                    <th class="text-center">Gol</th>
+                    <th class="text-center">Asist</th>
+                    <th class="text-center">Kart</th>
+                    <th class="text-center">Reyting</th>
+                    <th class="text-end">Maç Merkezi</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!performanslar.Any())
+                {
+                    <tr>
+                        <td colspan="8" class="text-center text-secondary py-4">Henüz oynanmış maç performansı bulunmuyor.</td>
+                    </tr>
+                }
+                else
+                {
+                    foreach (var p in performanslar.OrderByDescending(x => x.Mac!.MacTarihi))
+                    {
+                        <tr>
+                            <td class="small text-secondary">@p.Mac!.MacTarihi.ToString("dd.MM.yyyy")</td>
+                            <td class="fw-semibold text-dark">
+                                @(p.Mac.EvSahibiTakim?.TakimAdi ?? "Ev") - @(p.Mac.DeplasmanTakim?.TakimAdi ?? "Dep")
+                            </td>
+                            <td class="text-center">
+                                @if (p.Mac.OynandiMi == 1)
+                                {
+                                    <span class="score-box">@p.Mac.EvSahibiSkor - @p.Mac.DeplasmanSkor</span>
+                                }
+                                else
+                                {
+                                    <span class="text-secondary">-</span>
+                                }
+                            </td>
+                            <td class="text-center">@p.Gol</td>
+                            <td class="text-center">@p.Asist</td>
+                            <td class="text-center">
+                                @if (p.SariKart > 0) { <span class="card-yellow">@(p.SariKart)S</span> }
+                                @if (p.KirmiziKart > 0) { <span class="card-red">K</span> }
+                                @if (p.SariKart == 0 && p.KirmiziKart == 0) { <span class="text-secondary">-</span> }
+                            </td>
+                            <td class="text-center fw-bold @(p.Reyting >= 8.0 ? "text-success" : "text-dark")">
+                                @p.Reyting.ToString("0.0")
+                            </td>
+                            <td class="text-end">
+                                <a asp-controller="Mac" asp-action="Details" asp-route-id="@p.MacId" class="btn btn-portal-outline btn-sm py-0 px-2">
+                                    Detay
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    @if (performanslar.Any())
+    {
+        <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+        <script>
+            (function () {
+                const labels = @Html.Raw(JsonSerializer.Serialize(chartLabels));
+                const data = @Html.Raw(JsonSerializer.Serialize(chartData));
+
+                const ctx = document.getElementById('reytingChart').getContext('2d');
+                new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            label: 'Maç Reytingi',
+                            data: data,
+                            borderColor: '#0284c7',
+                            backgroundColor: 'rgba(2, 132, 199, 0.10)',
+                            pointBackgroundColor: '#059669',
+                            pointBorderColor: '#ffffff',
+                            pointBorderWidth: 2,
+                            pointRadius: 5,
+                            pointHoverRadius: 7,
+                            borderWidth: 2.5,
+                            fill: true,
+                            tension: 0.25
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: {
+                                min: 0,
+                                max: 10,
+                                ticks: { color: '#475569', stepSize: 1 },
+                                grid: { color: '#e2e8f0' }
+                            },
+                            x: {
+                                ticks: { color: '#334155' },
+                                grid: { color: '#f1f5f9' }
+                            }
+                        },
+                        plugins: {
+                            legend: {
+                                labels: { color: '#1e293b' }
+                            },
+                            tooltip: {
+                                backgroundColor: '#1c2430',
+                                titleColor: '#ffffff',
+                                bodyColor: '#f1f5f9'
+                            }
+                        }
+                    }
+                });
+            })();
+        </script>
+    }
+}

@@ -1,0 +1,39 @@
+@model List<TurnuvaOtomasyon.Models.OyuncuReytingItem>
+
+<div class="portal-card h-100">
+    <div class="portal-card-header">
+        En İyi Reytingler
+    </div>
+    <div>
+        @if (Model.Count == 0)
+        {
+            <div class="p-4 text-center text-secondary small">Henüz reyting kaydı bulunmuyor.</div>
+        }
+        else
+        {
+            int rank = 1;
+            foreach (var item in Model)
+            {
+                var oyuncu = item.Oyuncu;
+                <a asp-controller="Oyuncu" asp-action="Details" asp-route-id="@oyuncu.OyuncuId" class="leader-row @(rank == 1 ? "top-rank" : "")">
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="leader-rank @(rank == 1 ? "text-success" : "")">@rank.</span>
+                        <div>
+                            <div class="fw-semibold lh-sm">@oyuncu.Ad @oyuncu.Soyad</div>
+                            <small class="text-secondary">@oyuncu.Takim?.TakimAdi &bull; @item.MacSayisi maç</small>
+                        </div>
+                    </div>
+                    @if (rank == 1)
+                    {
+                        <span class="leader-stat-pill">@item.OrtalamaReyting.ToString("0.00")</span>
+                    }
+                    else
+                    {
+                        <span class="leader-stat">@item.OrtalamaReyting.ToString("0.00")</span>
+                    }
+                </a>
+                rank++;
+            }
+        }
+    </div>
+</div>

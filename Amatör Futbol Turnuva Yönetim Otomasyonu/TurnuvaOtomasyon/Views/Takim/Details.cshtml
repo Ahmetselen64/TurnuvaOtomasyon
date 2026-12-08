@@ -1,0 +1,199 @@
+@model TurnuvaOtomasyon.Models.Takim
+@using TurnuvaOtomasyon.Models
+@{
+    ViewData["Title"] = Model.TakimAdi;
+
+    var kadrodakiler = Model.Oyuncular.Where(o => o.Durum == 1).ToList();
+    var cezalilar = Model.Oyuncular.Where(o => o.Durum == 0).ToList();
+
+    (double Left, double Top) GetBaseCoords(string mevki) => mevki switch
+    {
+        "Kaleci (KL)" => (50, 90),
+        "Sağ Bek (SĞB)" => (84, 73),
+        "Stoper (STP)" => (50, 72),
+        "Sol Bek (SLB)" => (16, 73),
+        "Ön Libero (MDO)" => (50, 58),
+        "Merkez Orta Saha (MO)" => (50, 46),
+        "Ofansif Orta Saha (MOO)" => (50, 34),
+        "Sağ Kanat (SĞK)" => (82, 25),
+        "Sol Kanat (SLK)" => (18, 25),
+        "Santrafor (SNT)" => (50, 14),
+        _ => (50, 50)
+    };
+
+    double GetAvgRating(Oyuncu o)
+    {
+        var aktif = o.MacPerformanslar.Where(p => p.Durum == 1 && p.Mac != null && p.Mac.Durum == 1).ToList();
+        return aktif.Any() ? Math.Round(aktif.Average(p => p.Reyting), 1) : 0.0;
+    }
+
+    var mevkiGruplari = kadrodakiler.GroupBy(o => o.Mevki).ToList();
+}
+
+<!-- Takım Başlığı -->
+<div class="portal-card p-4 mb-4">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <div class="d-flex align-items-center gap-3">
+            @if (!string.IsNullOrEmpty(Model.LogoYolu))
+            {
+                <img src="@Model.LogoYolu" alt="@Model.TakimAdi" class="team-logo-lg" />
+            }
+            else
+            {
+                <div class="team-logo-lg avatar-placeholder fs-2">@Model.TakimAdi.Substring(0, 1).ToUpper()</div>
+            }
+            <div>
+                <h3 class="fw-bold text-dark mb-1">@Model.TakimAdi</h3>
+                <div class="text-secondary small mb-1">
+                    Forma Rengi: <strong class="text-dark">@Model.FormaRengi</strong>
+                </div>
+                <div class="text-success small fw-semibold">
+                    @(Model.Turnuva?.TurnuvaAdi ?? "Turnuva") (@(Model.Turnuva?.Sezon ?? ""))
+                </div>
+            </div>
+        </div>
+        <div class="d-flex gap-2">
+            @if (User.IsInRole("Admin"))
+            {
+                <a asp-action="Edit" asp-route-id="@Model.TakimId" class="btn btn-portal-outline btn-sm">
+                    Düzenle
+                </a>
+            }
+            <a asp-action="Index" class="btn btn-portal-outline btn-sm">
+                <i class="bi bi-arrow-left me-1"></i> Takımlara Dön
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- 2D Yeşil Futbol Sahası (Taktik Diziliş) -->
+<div class="portal-card mb-4">
+    <div class="portal-card-header d-flex justify-content-between align-items-center">
+        <span>Taktik Sahası</span>
+        <span class="small fw-normal text-secondary">Aktif Kadro: @kadrodakiler.Count oyuncu</span>
+    </div>
+    <div class="p-4">
+        <div class="tactical-pitch">
+            <div class="pitch-penalty-top"></div>
+            <div class="pitch-half-line"></div>
+            <div class="pitch-center-circle"></div>
+            <div class="pitch-center-dot"></div>
+            <div class="pitch-penalty-bottom"></div>
+
+            @foreach (var grup in mevkiGruplari)
+            {
+                var oyuncular = grup.ToList();
+                var basePos = GetBaseCoords(grup.Key);
+                for (int i = 0; i < oyuncular.Count; i++)
+                {
+                    var o = oyuncular[i];
+                    var avg = GetAvgRating(o);
+                    double offset = oyuncular.Count > 1 ? (i - (oyuncular.Count - 1) / 2.0) * 16.0 : 0.0;
+                    double left = Math.Clamp(basePos.Left + offset, 10, 90);
+                    double top = basePos.Top;
+
+                    <a asp-controller="Oyuncu" asp-action="Details" asp-route-id="@o.OyuncuId"
+                       class="pitch-player-node"
+                       style="left:@left.ToString(System.Globalization.CultureInfo.InvariantCulture)%; top:@top.ToString(System.Globalization.CultureInfo.InvariantCulture)%;"
+                       title="@o.Ad @o.Soyad - @o.Mevki">
+                        <div class="pitch-jersey">
+                            @o.FormaNo
+                            @if (avg > 0)
+                            {
+                                <span class="pitch-rating-badge">@avg.ToString("0.0")</span>
+                            }
+                        </div>
+                        <span class="pitch-player-label">@o.Soyad</span>
+                    </a>
+                }
+            }
+        </div>
+
+        <!-- Cezalı / Sakat Oyuncular Şeridi -->
+        <div class="mt-3 p-3 rounded bg-light border-start border-3 border-danger">
+            <div class="d-flex flex-wrap align-items-center gap-2">
+                <span class="small fw-bold text-danger me-2">Cezalı / Sakat (@cezalilar.Count):</span>
+                @if (!cezalilar.Any())
+                {
+                    <span class="text-secondary small">Cezalı veya sakat oyuncu bulunmuyor.</span>
+                }
+                else
+                {
+                    foreach (var c in cezalilar)
+                    {
+                        <a asp-controller="Oyuncu" asp-action="Details" asp-route-id="@c.OyuncuId"
+                           class="btn btn-sm btn-outline-danger py-0 px-2">
+                            #@c.FormaNo @c.Ad @c.Soyad <small class="opacity-75">(@c.Mevki)</small>
+                        </a>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Takım Kadrosu Tablosu -->
+<div class="portal-card">
+    <div class="portal-card-header d-flex justify-content-between align-items-center">
+        <span>Takım Kadrosu</span>
+        <span class="small fw-normal text-secondary">@Model.Oyuncular.Count oyuncu</span>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-portal align-middle">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Oyuncu</th>
+                    <th>Mevki</th>
+                    <th class="text-center">Yaş</th>
+                    <th class="text-center">Gol</th>
+                    <th class="text-center">Asist</th>
+                    <th class="text-center">Ort. Reyting</th>
+                    <th class="text-center">Durum</th>
+                    <th class="text-end">Detay</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Oyuncular.Any())
+                {
+                    <tr>
+                        <td colspan="9" class="text-center text-secondary py-4">Bu takımda henüz kayıtlı oyuncu yok.</td>
+                    </tr>
+                }
+                else
+                {
+                    foreach (var o in Model.Oyuncular.OrderBy(x => x.FormaNo))
+                    {
+                        var avg = GetAvgRating(o);
+                        <tr>
+                            <td class="text-secondary fw-semibold">#@o.FormaNo</td>
+                            <td class="fw-semibold text-dark">@o.Ad @o.Soyad</td>
+                            <td class="text-secondary small">@o.Mevki</td>
+                            <td class="text-center">@o.Yas</td>
+                            <td class="text-center fw-bold text-dark">@o.GolSayisi</td>
+                            <td class="text-center fw-semibold text-secondary">@o.AsistSayisi</td>
+                            <td class="text-center fw-bold @(avg >= 7.5 ? "text-success" : "text-dark")">
+                                @(avg > 0 ? avg.ToString("0.0") : "-")
+                            </td>
+                            <td class="text-center">
+                                @if (o.Durum == 1)
+                                {
+                                    <span class="small fw-semibold text-success">Kadroda</span>
+                                }
+                                else
+                                {
+                                    <span class="small fw-semibold text-danger">Cezalı / Sakat</span>
+                                }
+                            </td>
+                            <td class="text-end">
+                                <a asp-controller="Oyuncu" asp-action="Details" asp-route-id="@o.OyuncuId" class="btn btn-portal-outline btn-sm py-0 px-2">
+                                    Detay
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

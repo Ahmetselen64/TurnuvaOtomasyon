@@ -1,0 +1,222 @@
+@using TurnuvaOtomasyon.Models
+@using TurnuvaOtomasyon.Services
+@using System.Text.Json
+@{
+    ViewData["Title"] = "Oyuncu Karşılaştır";
+    var o1 = ViewBag.Oyuncu1 as Oyuncu;
+    var o2 = ViewBag.Oyuncu2 as Oyuncu;
+    var aiKarar = ViewBag.AiKarar as AiKarsilastirmaSonuc;
+
+    int o1Mac = (int)(ViewBag.O1_Mac ?? 0);
+    int o1Gol = (int)(ViewBag.O1_Gol ?? 0);
+    int o1Asist = (int)(ViewBag.O1_Asist ?? 0);
+    double o1Reyting = (double)(ViewBag.O1_Reyting ?? 0.0);
+    int o1Sari = (int)(ViewBag.O1_Sari ?? 0);
+    int o1Kirmizi = (int)(ViewBag.O1_Kirmizi ?? 0);
+
+    int o2Mac = (int)(ViewBag.O2_Mac ?? 0);
+    int o2Gol = (int)(ViewBag.O2_Gol ?? 0);
+    int o2Asist = (int)(ViewBag.O2_Asist ?? 0);
+    double o2Reyting = (double)(ViewBag.O2_Reyting ?? 0.0);
+    int o2Sari = (int)(ViewBag.O2_Sari ?? 0);
+    int o2Kirmizi = (int)(ViewBag.O2_Kirmizi ?? 0);
+}
+
+<div class="portal-card mb-4">
+    <div class="portal-card-header">Oyuncu Karşılaştırma</div>
+    <div class="p-3">
+        <form asp-action="Karsilastir" method="get" class="row g-2 align-items-end">
+            <div class="col-md-5">
+                <label for="oyuncu1Id" class="form-label small">1. Oyuncu</label>
+                <select id="oyuncu1Id" name="oyuncu1Id" asp-items="ViewBag.Oyuncu1List" class="form-select form-select-sm"></select>
+            </div>
+            <div class="col-md-5">
+                <label for="oyuncu2Id" class="form-label small">2. Oyuncu</label>
+                <select id="oyuncu2Id" name="oyuncu2Id" asp-items="ViewBag.Oyuncu2List" class="form-select form-select-sm"></select>
+            </div>
+            <div class="col-md-2 d-grid">
+                <button type="submit" class="btn btn-portal btn-sm">Karşılaştır</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@if (o1 != null && o2 != null)
+{
+    <!-- VS Kartları -->
+    <div class="row g-3 align-items-center mb-4">
+        <div class="col-md-5">
+            <div class="portal-card p-4 text-center" style="border-top: 4px solid #059669;">
+                @if (!string.IsNullOrEmpty(o1.ResimYolu))
+                {
+                    <img src="@o1.ResimYolu" alt="@o1.Ad @o1.Soyad" class="player-avatar-lg mx-auto mb-2" />
+                }
+                else
+                {
+                    <div class="player-avatar-lg avatar-placeholder fs-2 mx-auto mb-2">#@o1.FormaNo</div>
+                }
+                <h5 class="fw-bold text-dark mb-0">@o1.Ad @o1.Soyad</h5>
+                <div class="small fw-semibold" style="color:#059669;">@o1.Takim?.TakimAdi</div>
+                <div class="text-secondary small mt-1">@o1.Mevki</div>
+            </div>
+        </div>
+
+        <div class="col-md-2 text-center">
+            <span class="vs-box fs-5 px-3 py-2">VS</span>
+        </div>
+
+        <div class="col-md-5">
+            <div class="portal-card p-4 text-center" style="border-top: 4px solid #0284c7;">
+                @if (!string.IsNullOrEmpty(o2.ResimYolu))
+                {
+                    <img src="@o2.ResimYolu" alt="@o2.Ad @o2.Soyad" class="player-avatar-lg mx-auto mb-2" />
+                }
+                else
+                {
+                    <div class="player-avatar-lg avatar-placeholder fs-2 mx-auto mb-2">#@o2.FormaNo</div>
+                }
+                <h5 class="fw-bold text-dark mb-0">@o2.Ad @o2.Soyad</h5>
+                <div class="small fw-semibold" style="color:#0284c7;">@o2.Takim?.TakimAdi</div>
+                <div class="text-secondary small mt-1">@o2.Mevki</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- İstatistik Karşılaştırma Tablosu -->
+    <div class="portal-card mb-4">
+        <div class="portal-card-header">Kategori Bazlı Karşılaştırma</div>
+        <div class="table-responsive">
+            <table class="table table-portal text-center align-middle">
+                <thead>
+                    <tr>
+                        <th style="width:35%;">@o1.Ad @o1.Soyad</th>
+                        <th style="width:30%;">İstatistik</th>
+                        <th style="width:35%;">@o2.Ad @o2.Soyad</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="fs-5 fw-bold @(o1Reyting > o2Reyting ? "text-success" : "text-dark")">@o1Reyting.ToString("0.00")</td>
+                        <td class="text-secondary small fw-semibold text-uppercase">Ortalama Reyting</td>
+                        <td class="fs-5 fw-bold @(o2Reyting > o1Reyting ? "text-success" : "text-dark")">@o2Reyting.ToString("0.00")</td>
+                    </tr>
+                    <tr>
+                        <td class="fs-5 fw-bold @(o1Gol > o2Gol ? "text-success" : "text-dark")">@o1Gol</td>
+                        <td class="text-secondary small fw-semibold text-uppercase">Toplam Gol</td>
+                        <td class="fs-5 fw-bold @(o2Gol > o1Gol ? "text-success" : "text-dark")">@o2Gol</td>
+                    </tr>
+                    <tr>
+                        <td class="fs-5 fw-bold @(o1Asist > o2Asist ? "text-success" : "text-dark")">@o1Asist</td>
+                        <td class="text-secondary small fw-semibold text-uppercase">Toplam Asist</td>
+                        <td class="fs-5 fw-bold @(o2Asist > o1Asist ? "text-success" : "text-dark")">@o2Asist</td>
+                    </tr>
+                    <tr>
+                        <td class="fs-5 fw-bold @(o1Mac > o2Mac ? "text-success" : "text-dark")">@o1Mac</td>
+                        <td class="text-secondary small fw-semibold text-uppercase">Oynanan Maç</td>
+                        <td class="fs-5 fw-bold @(o2Mac > o1Mac ? "text-success" : "text-dark")">@o2Mac</td>
+                    </tr>
+                    <tr>
+                        <td class="fs-5 fw-bold @(o1Sari < o2Sari ? "text-success" : "text-dark")">@o1Sari</td>
+                        <td class="text-secondary small fw-semibold text-uppercase">Sarı Kart (Az Olan Üstün)</td>
+                        <td class="fs-5 fw-bold @(o2Sari < o1Sari ? "text-success" : "text-dark")">@o2Sari</td>
+                    </tr>
+                    <tr>
+                        <td class="fs-5 fw-bold @(o1Kirmizi < o2Kirmizi ? "text-success" : "text-dark")">@o1Kirmizi</td>
+                        <td class="text-secondary small fw-semibold text-uppercase">Kırmızı Kart (Az Olan Üstün)</td>
+                        <td class="fs-5 fw-bold @(o2Kirmizi < o1Kirmizi ? "text-success" : "text-dark")">@o2Kirmizi</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Chart.js İkili Bar Grafiği (Açık Tema) -->
+    <div class="portal-card mb-4">
+        <div class="portal-card-header">Performans Grafiği</div>
+        <div class="p-4">
+            <div style="height: 300px;">
+                <canvas id="vsChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    @if (aiKarar != null)
+    {
+        <!-- AI Analist Kararı -->
+        <div class="portal-card">
+            <div class="portal-card-header portal-card-header-blue d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <div class="d-flex align-items-center gap-2">
+                    <i class="bi bi-cpu" style="color:#0284c7;"></i>
+                    <span>AI Analist Kararı</span>
+                    <span class="ai-tag"><i class="bi bi-bullseye"></i> AI</span>
+                </div>
+                <span class="leader-stat-pill">Öne Çıkan: @aiKarar.OneCikanOyuncu</span>
+            </div>
+            <div class="p-4">
+                <p class="text-secondary mb-0" style="line-height: 1.7;">@aiKarar.KararMetni</p>
+            </div>
+        </div>
+    }
+}
+
+@section Scripts {
+    @if (o1 != null && o2 != null)
+    {
+        <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+        <script>
+            (function () {
+                const name1 = @Html.Raw(JsonSerializer.Serialize($"{o1.Ad} {o1.Soyad}"));
+                const name2 = @Html.Raw(JsonSerializer.Serialize($"{o2.Ad} {o2.Soyad}"));
+                const data1 = [@o1Reyting.ToString(System.Globalization.CultureInfo.InvariantCulture), @o1Gol, @o1Asist, @o1Mac, @o1Sari, @o1Kirmizi];
+                const data2 = [@o2Reyting.ToString(System.Globalization.CultureInfo.InvariantCulture), @o2Gol, @o2Asist, @o2Mac, @o2Sari, @o2Kirmizi];
+
+                const ctx = document.getElementById('vsChart').getContext('2d');
+                new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Ort. Reyting', 'Gol', 'Asist', 'Oynanan Maç', 'Sarı Kart', 'Kırmızı Kart'],
+                        datasets: [
+                            {
+                                label: name1,
+                                data: data1,
+                                backgroundColor: '#059669',
+                                borderRadius: 5
+                            },
+                            {
+                                label: name2,
+                                data: data2,
+                                backgroundColor: '#0284c7',
+                                borderRadius: 5
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: { color: '#475569' },
+                                grid: { color: '#e2e8f0' }
+                            },
+                            x: {
+                                ticks: { color: '#334155' },
+                                grid: { color: '#f1f5f9' }
+                            }
+                        },
+                        plugins: {
+                            legend: {
+                                labels: { color: '#1e293b' }
+                            },
+                            tooltip: {
+                                backgroundColor: '#1c2430',
+                                titleColor: '#ffffff',
+                                bodyColor: '#f1f5f9'
+                            }
+                        }
+                    }
+                });
+            })();
+        </script>
+    }
+}

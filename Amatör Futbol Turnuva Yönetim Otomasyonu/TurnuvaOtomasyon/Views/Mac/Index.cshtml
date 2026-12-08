@@ -1,0 +1,108 @@
+@model List<TurnuvaOtomasyon.Models.Mac>
+@{
+    ViewData["Title"] = "Fikstür ve Maçlar";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h4 class="fw-bold mb-0">Fikstür ve Maç Sonuçları</h4>
+        <p class="text-secondary small mb-0">Oynanan karşılaşmalar, maç istatistikleri ve program</p>
+    </div>
+    @if (User.IsInRole("Admin"))
+    {
+        <a asp-action="Create" class="btn btn-portal btn-sm">
+            <i class="bi bi-plus-lg me-1"></i> Yeni Maç Ekle
+        </a>
+    }
+</div>
+
+<div class="portal-card p-3 mb-3">
+    <form asp-action="Index" method="get" class="row g-2 align-items-end">
+        <div class="col-md-5">
+            <label for="turnuvaId" class="form-label small">Turnuvaya Göre Filtrele</label>
+            <select id="turnuvaId" name="turnuvaId" asp-items="ViewBag.Turnuvalar" class="form-select form-select-sm">
+                <option value="">Tüm Turnuvalar</option>
+            </select>
+        </div>
+        <div class="col-md-3 d-flex gap-2">
+            <button type="submit" class="btn btn-portal btn-sm">Filtrele</button>
+            <a asp-action="Index" class="btn btn-portal-outline btn-sm">Tümü</a>
+        </div>
+    </form>
+</div>
+
+<div class="portal-card">
+    <div class="table-responsive">
+        <table class="table table-portal align-middle">
+            <thead>
+                <tr>
+                    <th>Tarih</th>
+                    <th>Turnuva</th>
+                    <th class="text-end">Ev Sahibi</th>
+                    <th class="text-center">Skor</th>
+                    <th>Deplasman</th>
+                    <th class="text-center">Durum</th>
+                    <th class="text-end">İşlemler</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="7" class="text-center text-secondary py-4">Henüz maç kaydı bulunmuyor.</td>
+                    </tr>
+                }
+                else
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="small text-secondary">@item.MacTarihi.ToString("dd.MM.yyyy HH:mm")</td>
+                            <td class="small text-secondary">@(item.Turnuva?.TurnuvaAdi ?? "-")</td>
+                            <td class="text-end fw-semibold text-dark">@(item.EvSahibiTakim?.TakimAdi ?? "Takım")</td>
+                            <td class="text-center">
+                                @if (item.OynandiMi == 1)
+                                {
+                                    <span class="score-box">@item.EvSahibiSkor - @item.DeplasmanSkor</span>
+                                }
+                                else
+                                {
+                                    <span class="vs-box">VS</span>
+                                }
+                            </td>
+                            <td class="fw-semibold text-dark">@(item.DeplasmanTakim?.TakimAdi ?? "Takım")</td>
+                            <td class="text-center">
+                                @if (item.OynandiMi == 1)
+                                {
+                                    <span class="small fw-semibold text-success">Oynandı</span>
+                                }
+                                else
+                                {
+                                    <span class="small fw-semibold text-secondary">Oynanacak</span>
+                                }
+                            </td>
+                            <td class="text-end">
+                                <a asp-action="Details" asp-route-id="@item.MacId" class="btn btn-portal-outline btn-sm py-0 px-2">
+                                    Maç Merkezi
+                                </a>
+                                @if (User.IsInRole("Admin"))
+                                {
+                                    <a asp-action="Edit" asp-route-id="@item.MacId" class="btn btn-portal-outline btn-sm py-0 px-2" title="Düzenle">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <form asp-action="Delete" asp-route-id="@item.MacId" method="post" class="d-inline"
+                                          onsubmit="return confirm('Bu maçı silmek (pasife almak) istediğinize emin misiniz?');">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-outline-danger btn-sm py-0 px-2" title="Sil">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </form>
+                                }
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
